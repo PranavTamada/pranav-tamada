@@ -32,35 +32,71 @@ export function useLeetCodeStats(): LeetCodeStats {
   });
 
   useEffect(() => {
+    const pickDifficultyCount = (arr: any[], difficulty: "EASY" | "MEDIUM" | "HARD") => {
+      if (!Array.isArray(arr)) return 0;
+      const item = arr.find((x: any) => String(x?.difficulty).toUpperCase() === difficulty);
+      return Number(item?.count ?? 0);
+    };
+
     const fetchAll = async () => {
       try {
-        const [profileRes, contestRes] = await Promise.all([
+        const [profileRes, contestRes, solvedRes, calendarRes, progressRes] = await Promise.all([
           fetch(`${API}/${USERNAME}`),
           fetch(`${API}/${USERNAME}/contest`),
+          fetch(`${API}/${USERNAME}/solved`),
+          fetch(`${API}/${USERNAME}/calendar`),
+          fetch(`${API}/${USERNAME}/progress`),
         ]);
 
         const profile = profileRes.ok ? await profileRes.json() : {};
         const contest = contestRes.ok ? await contestRes.json() : {};
+        const solved = solvedRes.ok ? await solvedRes.json() : {};
+        const calendar = calendarRes.ok ? await calendarRes.json() : {};
+        const progress = progressRes.ok ? await progressRes.json() : {};
 
         // Parse submission calendar
         let submissionCalendar: Record<string, number> = {};
-        if (profile.submissionCalendar) {
+        const rawCalendar = calendar?.submissionCalendar ?? profile?.submissionCalendar;
+        if (rawCalendar) {
           try {
-            submissionCalendar = typeof profile.submissionCalendar === "string"
-              ? JSON.parse(profile.submissionCalendar)
-              : profile.submissionCalendar;
+            submissionCalendar = typeof rawCalendar === "string"
+              ? JSON.parse(rawCalendar)
+              : rawCalendar;
           } catch { /* ignore */ }
         }
 
+        const progressStats = progress?.numAcceptedQuestions ?? {};
+        const accepted = progressStats?.numAcceptedQuestions ?? [];
+        const failed = progressStats?.numFailedQuestions ?? [];
+        const untouched = progressStats?.numUntouchedQuestions ?? [];
+
+        const totalEasyFromProgress =
+          pickDifficultyCount(accepted, "EASY") +
+          pickDifficultyCount(failed, "EASY") +
+          pickDifficultyCount(untouched, "EASY");
+        const totalMediumFromProgress =
+          pickDifficultyCount(accepted, "MEDIUM") +
+          pickDifficultyCount(failed, "MEDIUM") +
+          pickDifficultyCount(untouched, "MEDIUM");
+        const totalHardFromProgress =
+          pickDifficultyCount(accepted, "HARD") +
+          pickDifficultyCount(failed, "HARD") +
+          pickDifficultyCount(untouched, "HARD");
+
+        const totalEasy = Number(profile.totalEasy ?? totalEasyFromProgress ?? 0);
+        const totalMedium = Number(profile.totalMedium ?? totalMediumFromProgress ?? 0);
+        const totalHard = Number(profile.totalHard ?? totalHardFromProgress ?? 0);
+        const totalQuestions = Number(profile.totalQuestions ?? (totalEasy + totalMedium + totalHard));
+
         setStats({
-          totalSolved: profile.totalSolved ?? 0,
-          easySolved: profile.easySolved ?? 0,
-          mediumSolved: profile.mediumSolved ?? 0,
-          hardSolved: profile.hardSolved ?? 0,
-          totalEasy: profile.totalEasy ?? 0,
-          totalMedium: profile.totalMedium ?? 0,
-          totalHard: profile.totalHard ?? 0,
-          totalQuestions: profile.totalQuestions ?? 0,
+          totalSolved: Number(solved.solvedProblem ?? solved.totalSolved ?? profile.totalSolved ?? 0),
+          easySolved: Number(solved.easySolved ?? profile.easySolved ?? 0),
+          mediumSolved: Number(solved.mediumSolved ?? profile.mediumSolved ?? 0),
+          hardSolved: Number(solved.hardSolved ?? profile.hardSolved ?? 0),
+          totalEasy,
+          totalMedium,
+          totalHard,
+          totalQuestions,
           ranking: profile.ranking ?? 0,
           contestRating: Math.round(contest.contestRating ?? 0),
           contestRanking: contest.contestGlobalRanking ?? 0,

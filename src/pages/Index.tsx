@@ -6,6 +6,8 @@ import ExperienceSection from "@/components/ExperienceSection";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import CertificationsSection from "@/components/CertificationsSection";
+import GitHubSection from "@/components/GitHubSection";
+import LeetCodeSection from "@/components/LeetCodeSection";
 import LearningSection from "@/components/LearningSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -19,6 +21,8 @@ const Index = () => (
     <ExperienceSection />
     <SkillsSection />
     <ProjectsSection />
+    <GitHubSection />
+    <LeetCodeSection />
     <CertificationsSection />
     <LearningSection />
     <ContactSection />

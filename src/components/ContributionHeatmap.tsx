@@ -8,21 +8,21 @@ interface Props {
 
 const GITHUB_COLORS = [
   "hsl(220, 20%, 14%)",       // level 0 - muted
-  "hsl(166, 100%, 70%, 0.25)",
-  "hsl(166, 100%, 70%, 0.5)",
-  "hsl(166, 100%, 70%, 0.75)",
-  "hsl(166, 100%, 70%, 1)",
+  "hsl(28, 100%, 58%, 0.18)",
+  "hsl(28, 100%, 58%, 0.38)",
+  "hsl(28, 100%, 58%, 0.62)",
+  "hsl(28, 100%, 58%, 0.9)",
 ];
 
 const LEETCODE_COLORS = [
   "hsl(220, 20%, 14%)",
-  "hsl(40, 100%, 60%, 0.3)",
-  "hsl(40, 100%, 60%, 0.5)",
-  "hsl(40, 100%, 60%, 0.75)",
-  "hsl(40, 100%, 60%, 1)",
+  "hsl(28, 100%, 58%, 0.28)",
+  "hsl(28, 100%, 58%, 0.5)",
+  "hsl(28, 100%, 58%, 0.75)",
+  "hsl(28, 100%, 58%, 1)",
 ];
 
-const DAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""];
+const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 const ContributionHeatmap = ({ data, colorClass = "github" }: Props) => {
   const colors = colorClass === "leetcode" ? LEETCODE_COLORS : GITHUB_COLORS;
@@ -71,10 +71,10 @@ const ContributionHeatmap = ({ data, colorClass = "github" }: Props) => {
 
   if (!weeks.length) return null;
 
-  const cellSize = 12;
-  const gap = 2;
-  const leftPad = 28;
-  const topPad = 18;
+  const cellSize = 28;
+  const gap = 3;
+  const leftPad = 35;
+  const topPad = 30;
   const svgW = leftPad + weeks.length * (cellSize + gap);
   const svgH = topPad + 7 * (cellSize + gap);
 

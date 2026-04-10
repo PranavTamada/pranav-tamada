@@ -35,7 +35,7 @@ const HeroSection = () => {
   }, [text, deleting, titleIndex]);
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden px-6">
+    <section className="min-h-screen pt-20 md:pt-24 flex items-center justify-center relative overflow-hidden px-6">
       {/* Background particles */}
       <div className="absolute inset-0">
         {[...Array(30)].map((_, i) => (

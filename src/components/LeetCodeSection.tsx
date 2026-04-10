@@ -17,19 +17,38 @@ const LeetCodeSection = () => {
     const entries = Object.entries(stats.submissionCalendar);
     if (!entries.length) return [];
 
-    const days = entries.map(([ts, count]) => {
-      const date = new Date(Number(ts) * 1000);
-      const dateStr = date.toISOString().split("T")[0];
-      const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 10 ? 3 : 4;
-      return { date: dateStr, count: count as number, level };
-    });
+    const days = entries
+      .map(([ts, count]) => {
+        const numericTs = Number(ts);
+        if (!Number.isFinite(numericTs)) return null;
+
+        // Calendar keys are usually unix seconds; handle milliseconds defensively.
+        const millis = numericTs > 1e12 ? numericTs : numericTs * 1000;
+        const date = new Date(millis);
+        if (Number.isNaN(date.getTime())) return null;
+
+        const solvedCount = Number(count) || 0;
+        const dateStr = date.toISOString().split("T")[0];
+        const level = solvedCount === 0 ? 0 : solvedCount <= 2 ? 1 : solvedCount <= 5 ? 2 : solvedCount <= 10 ? 3 : 4;
+        return { date: dateStr, count: solvedCount, level };
+      })
+      .filter((d): d is ContributionDay => Boolean(d));
+
+    if (!days.length) return [];
 
     // Only last year
     const oneYearAgo = new Date();
     oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-    return days
+    const lastYearDays = days
       .filter((d) => new Date(d.date) >= oneYearAgo)
       .sort((a, b) => a.date.localeCompare(b.date));
+
+    // Fallback: if last-year filter removes everything, still show recent history.
+    if (lastYearDays.length > 0) return lastYearDays;
+
+    return days
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(-365);
   }, [stats.submissionCalendar]);
 
   return (
@@ -103,14 +122,16 @@ const LeetCodeSection = () => {
             </div>
 
             {/* Submission heatmap */}
-            {calendarDays.length > 0 && (
-              <div className="glass-card p-6">
-                <h3 className="font-heading text-lg font-semibold text-foreground mb-4">
-                  Submission Activity
-                </h3>
+            <div className="glass-card p-6">
+              <h3 className="font-heading text-lg font-semibold text-foreground mb-4">
+                Submission Activity
+              </h3>
+              {calendarDays.length > 0 ? (
                 <ContributionHeatmap data={calendarDays} colorClass="leetcode" />
-              </div>
-            )}
+              ) : (
+                <p className="text-sm text-muted-foreground">Submission activity is temporarily unavailable.</p>
+              )}
+            </div>
           </div>
         )}
       </div>

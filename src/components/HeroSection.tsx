@@ -7,6 +7,12 @@ const titles = [
   "Problem Solver",
 ];
 
+const highlights = [
+  { label: "LeetCode Knight", value: "1868" },
+  { label: "RAG EM Gain", value: "+3.9" },
+  { label: "Latency Reduction", value: "-90%" },
+];
+
 const HeroSection = () => {
   const [titleIndex, setTitleIndex] = useState(0);
   const [text, setText] = useState("");
@@ -78,9 +84,23 @@ const HeroSection = () => {
           </span>
         </div>
 
-        <p className="text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed">
+        <div className="flex flex-wrap justify-center gap-3 mb-6">
+          {highlights.map((item) => (
+            <div
+              key={item.label}
+              className="px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-sm text-foreground"
+            >
+              <span className="text-primary font-semibold">{item.value}</span> {item.label}
+            </div>
+          ))}
+        </div>
+
+        <p className="text-muted-foreground max-w-xl mx-auto mb-6 leading-relaxed">
           Building scalable systems, intelligent applications, and reliable software through
-          strong fundamentals and real-world problem solving.
+          strong fundamentals and measurable impact.
+        </p>
+        <p className="text-sm text-primary/80 mb-10">
+          Open to internships and full-time roles in AI/ML and Backend Engineering.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

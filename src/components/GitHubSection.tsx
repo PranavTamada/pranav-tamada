@@ -17,7 +17,7 @@ const GitHubSection = () => {
         }`}
       >
         <h2 className="section-heading text-center">
-          <span className="section-number">06.</span> GitHub
+          <span className="section-number">07.</span> GitHub
         </h2>
         <div className="w-16 h-0.5 bg-primary mx-auto mb-12" />
 

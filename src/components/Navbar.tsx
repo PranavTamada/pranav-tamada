@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import resumePdf from "@/assets/New30-04.pdf";
 
 const links = [
   { label: "About", href: "#about" },
+  { label: "Education", href: "#education" },
+  { label: "Research", href: "#research" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
@@ -41,7 +44,7 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
-          <a href="/resume.pdf" target="_blank" className="outline-btn text-sm !px-4 !py-2">
+          <a href={resumePdf} target="_blank" className="outline-btn text-sm !px-4 !py-2">
             Resume
           </a>
         </div>

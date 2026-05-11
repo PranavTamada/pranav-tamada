@@ -21,7 +21,7 @@ const ExperienceSection = () => {
         }`}
       >
         <h2 className="section-heading">
-          <span className="section-number">03.</span> Experience
+          <span className="section-number">04.</span> Experience
         </h2>
         <div className="w-16 h-0.5 bg-primary mb-8" />
 

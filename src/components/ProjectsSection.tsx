@@ -1,30 +1,42 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { ExternalLink, Github, Shield, Leaf, ChefHat } from "lucide-react";
+import { ExternalLink, Github, Shield, Leaf, BookOpen } from "lucide-react";
 
 const projects = [
   {
-    icon: Shield,
-    title: "Phishing Detection & Awareness Platform",
+    icon: BookOpen,
+    title: "Gita Wisdom Guide",
     description:
-      "Browser extension for real-time phishing detection with 81.2% accuracy using heuristic feature engineering. Integrated OpenPhish threat intelligence and scoring-based detection pipeline.",
-    tech: ["JavaScript", "Regex", "Chrome Extension APIs"],
-    metrics: ["81.2% accuracy", "Real-time detection", "OpenPhish integration"],
+      "Hybrid RAG reasoning system over a 657-verse corpus with a multi-signal scoring pipeline and structured intent routing.",
+    tech: ["Node.js", "Gemini API", "RAG", "Serverless", "Vanilla JS"],
+    metrics: ["90%+ retrieval relevance", "60% fewer API calls", "Sub-300ms cold start"],
+    links: {
+      live: "https://gitaguide.netlify.app/",
+      github: "https://github.com/PHANTOM-SRI/Bhagavad-Gita",
+    },
+  },
+  {
+    icon: Shield,
+    title: "LinkGuard",
+    description:
+      "AI security agent for real-time URL analysis with LLM-driven semantic checks, Firestore caching, and Chrome extension delivery.",
+    tech: ["Python", "Flask", "GCP", "Gemini API", "Chrome Extension"],
+    metrics: ["90% latency reduction", "~210ms avg", "Tool-calling pipeline"],
+    links: {
+      live: "https://linkguard-agent-576726211741.asia-south1.run.app/",
+      github: "https://github.com/PranavTamada/LinkGuard",
+    },
   },
   {
     icon: Leaf,
-    title: "Biomass Estimation ML System",
+    title: "Biomass Estimation",
     description:
-      "ML models with strong preprocessing & evaluation pipelines. Focused on debugging model performance with cross-validation and reproducible workflows.",
-    tech: ["Python", "PyTorch", "Scikit-learn"],
-    metrics: ["MSE: 117.83", "MAE: 8.12", "Cross-validated"],
-  },
-  {
-    icon: ChefHat,
-    title: "Fridge Wizard – Recipe Recommendation App",
-    description:
-      "Full-stack application with clean architecture, REST APIs, MongoDB schemas with validation. Debugged API issues and delivered production-ready demo.",
-    tech: ["React", "Next.js", "Node.js", "Express", "MongoDB"],
-    metrics: ["Full-stack", "REST APIs", "Production-ready"],
+      "ML pipeline combining CNN regression with engineered features and ensemble models for improved prediction stability.",
+    tech: ["Python", "PyTorch", "ResNet18", "XGBoost", "Scikit-learn"],
+    metrics: ["MSE: 117.83", "MAE: 8.12", "22% error reduction"],
+    links: {
+      live: "https://www.kaggle.com/code/pranavtamada/biomassml2",
+      github: "",
+    },
   },
 ];
 
@@ -40,7 +52,7 @@ const ProjectsSection = () => {
         }`}
       >
         <h2 className="section-heading text-center">
-          <span className="section-number">05.</span> Projects
+          <span className="section-number">06.</span> Projects
         </h2>
         <div className="w-16 h-0.5 bg-primary mx-auto mb-12" />
 
@@ -55,12 +67,26 @@ const ProjectsSection = () => {
                   <p.icon className="text-primary" size={24} />
                 </div>
                 <div className="flex gap-3">
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                    <Github size={18} />
-                  </a>
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                    <ExternalLink size={18} />
-                  </a>
+                  {p.links?.github && (
+                    <a
+                      href={p.links.github}
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Github size={18} />
+                    </a>
+                  )}
+                  {p.links?.live && (
+                    <a
+                      href={p.links.live}
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <ExternalLink size={18} />
+                    </a>
+                  )}
                 </div>
               </div>
 

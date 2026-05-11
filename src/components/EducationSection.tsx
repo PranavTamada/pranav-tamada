@@ -12,7 +12,7 @@ const EducationSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section className="py-24 px-6">
+    <section id="education" className="py-24 px-6">
       <div
         ref={ref}
         className={`max-w-4xl mx-auto transition-all duration-700 ${

@@ -41,7 +41,7 @@ const SkillsSection = () => {
         }`}
       >
         <h2 className="section-heading text-center">
-          <span className="section-number">04.</span> Skills
+          <span className="section-number">05.</span> Skills
         </h2>
         <div className="w-16 h-0.5 bg-primary mx-auto mb-12" />
 
